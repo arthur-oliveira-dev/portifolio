@@ -322,6 +322,7 @@ if (skillsSection && skillsPreview && skillsDialog) {
     const practicalGroups = skillsDialog.querySelector('[data-practical-groups]');
     const closeButton = skillsDialog.querySelector('[data-skill-close]');
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let activeCard = null;
     let activeTrigger = null;
@@ -592,11 +593,16 @@ if (skillsSection && skillsPreview && skillsDialog) {
         }, 180);
     }
 
-    skillsSection.querySelectorAll('[data-skill-trigger]').forEach((trigger) => {
-        const card = trigger.closest('[data-skill-card]');
-        const title = sourceText(cardSource(card), '.skill-detail__title');
-        if (title) trigger.setAttribute('aria-label', `Pré-visualizar ${title}`);
-    });
+    function updateTriggerLabels() {
+        skillsSection.querySelectorAll('[data-skill-trigger]').forEach((trigger) => {
+            const card = trigger.closest('[data-skill-card]');
+            const title = sourceText(cardSource(card), '.skill-detail__title');
+            if (title) trigger.setAttribute('aria-label', `${coarsePointer.matches ? 'Abrir detalhes de' : 'Pré-visualizar'} ${title}`);
+        });
+    }
+
+    updateTriggerLabels();
+    coarsePointer.addEventListener('change', updateTriggerLabels);
 
     skillsSection.addEventListener('pointerover', (event) => {
         if (!finePointer.matches) return;
@@ -625,7 +631,11 @@ if (skillsSection && skillsPreview && skillsDialog) {
             return;
         }
         const trigger = event.target.closest('[data-skill-trigger]');
-        if (trigger) showPreview(trigger.closest('[data-skill-card]'));
+        if (trigger) {
+            const card = trigger.closest('[data-skill-card]');
+            if (coarsePointer.matches) openDetails(card);
+            else showPreview(card);
+        }
     });
 
     skillsSection.addEventListener('keydown', (event) => {

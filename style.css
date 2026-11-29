@@ -44,7 +44,7 @@ html {
   --header-glass-highlight: rgba(255,255,255,.56);
 }
 
-/* Variáveis da seção Skills e do brilho ambiente do fundo. */
+
 :root {
   --ambient-glow-left: rgba(250,204,107,.16);
   --ambient-glow-wide: rgba(250,204,107,.055);
@@ -171,7 +171,7 @@ li{
     border-radius: 24px;
     background: rgba(255,255,255,.012);
 
-    /* Removido o backdrop-filter daqui para não pixelar na animação */
+    
     transform: translateZ(0);
 
     box-shadow:
@@ -754,9 +754,7 @@ li{
     }
 }
 
-/* ================================= */
-/* Skills — navegação por capas */
-/* ================================= */
+
 .skills-section {
     position: relative;
     isolation: isolate;
@@ -902,7 +900,7 @@ li{
     outline-offset: 3px;
 }
 
-/* Floating expansion: this element lives outside the scroll tracks. */
+
 .skill-preview {
     position: fixed;
     z-index: 80;
@@ -986,9 +984,7 @@ li{
 .skill-preview h3 { margin-top: 4px; font: 600 23px/1.15 "Space Grotesk", sans-serif; }
 .skill-preview__description { margin-top: 8px; color: var(--skills-muted); font: 400 13px/1.55 "Geist", sans-serif; }
 
-/* ================================= */
-/* Skills — página completa de detalhes */
-/* ================================= */
+
 .skills-dialog {
     position: fixed;
     inset: 0;
@@ -1130,4 +1126,120 @@ li{
     .skill-card__image, .skill-preview, .skill-action, .skills-row__control, .skills-dialog__close, .skill-file { transition-duration: .01ms !important; }
     .skills-dialog[open], .skills-dialog[open].is-closing { animation-duration: .01ms !important; }
     html:focus-within { scroll-behavior: auto; }
+}
+
+/* Glass do header: blur e distorção levemente reforçados em celulares. */
+@media (max-width: 760px) {
+    .header-principal::before {
+        -webkit-backdrop-filter: url("#liquidGlassDistortionMobile") blur(2px) saturate(1.25);
+        backdrop-filter: url("#liquidGlassDistortionMobile") blur(2px) saturate(1.25);
+    }
+}
+
+
+@media (min-width: 761px) {
+    .header-principal::before {
+        -webkit-backdrop-filter: url("#liquidGlassDistortion") blur(3.5px) saturate(1.25);
+        backdrop-filter: url("#liquidGlassDistortion") blur(3.5px) saturate(1.25);
+    }
+}
+
+
+@media (min-width: 390px) and (max-width: 432px) {
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    .introdução,
+    .introdução .flex1,
+    #sobreMim {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: clip;
+    }
+
+    .introdução .flex1 {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 12px;
+    }
+
+    .introdução .Myname {
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0 0;
+        padding: 0;
+        text-align: center;
+    }
+
+    .introdução .mn {
+        width: 100%;
+        margin: 0;
+        font-size: clamp(42px, 11vw, 48px);
+        line-height: 1.05;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .introdução .ao {
+        width: 100%;
+        margin: 8px 0;
+        font-size: clamp(32px, 8.5vw, 36px);
+        line-height: 1.15;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .introdução .penguin-viewer {
+        width: min(80vw, 320px);
+        max-width: 100%;
+        height: auto;
+        min-width: 0;
+        min-height: 0;
+        aspect-ratio: 1;
+        margin: 8px auto 0;
+        flex: 0 1 auto;
+    }
+
+    #sobreMim .bloco-intro {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    #sobreMim .sobre2 {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex: 0 1 auto;
+        padding: 16px;
+        font-size: 15px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    #sobreMim .bloco-avatar {
+        width: min(100%, 320px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        flex: 0 1 auto;
+        align-self: center;
+    }
+
+    #sobreMim .espaço {
+        font-family: "IBM Plex Mono", monospace, serif;
+        font-size: 1.2em;
+        font-weight: 500;
+    }
 }

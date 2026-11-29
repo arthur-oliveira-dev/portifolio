@@ -17,7 +17,8 @@
     </script>
 
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Bagel+Fat+One&family=Edu+AU+VIC+WA+NT+Hand:wght@400..700&family=Geist:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Orbitron:wght@400..900&family=Over+the+Rainbow&family=Space+Grotesk:wght@300..700&display=swap');
+        @import 
+        url('https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Bagel+Fat+One&family=Edu+AU+VIC+WA+NT+Hand:wght@400..700&family=Geist:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&family=Orbitron:wght@400..900&family=Over+the+Rainbow&family=Space+Grotesk:wght@300..700&display=swap');
     </style>
 
     <link rel="stylesheet" href="style.css">
@@ -65,6 +66,15 @@
             in="displaced"
             stdDeviation="0.35"/>
 
+    </filter>
+
+    <filter id="liquidGlassDistortionMobile"
+            x="-15%" y="-30%" width="130%" height="160%"
+            color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.010 0.025" numOctaves="1" seed="8" result="rawNoise"/>
+        <feGaussianBlur in="rawNoise" stdDeviation="3.5" result="smoothNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="smoothNoise" scale="12" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+        <feGaussianBlur in="displaced" stdDeviation="0.35"/>
     </filter>
 </svg>
 
@@ -130,17 +140,17 @@
         <div class="sobre2" id="fonte2">
             &lt;<span class="h1Texto">h1 </span><span class="classes">id</span>=
             <span class="int_cor">”introdução”</span>&gt;
-            Prazer, sou o Arthur, tenho 17 anos,
+            Prazer! sou o Arthur. tenho 17 anos,
             atualmente estudo no colégio
             <span class="espaço">COTEMIG</span>,
-            no qual estou no terceiro ano do E.M.
+            cursando terceiro ano do E.M.
             e faço técnico em informática.
             <p>
                 Gosto de ambientes de
                 conversa leves e engraçados, diversos
                 assuntos entre várias outras coisas.
 
-            &lt;<span class="h1Texto">/h1</span>&gt;
+            &lt;/<span class="h1Texto">h1</span>&gt;
         </div>
 
         <div class="bloco-avatar">
@@ -173,10 +183,10 @@
                 </div>
             </div>
             <div class="skills-row__track" tabindex="0" aria-label="Hard Skills; use as setas para percorrer as capas">
-                <!-- HTML5 -->
+                
                 <article class="skill-card" data-skill-card>
                     <button class="skill-card__cover" type="button" data-skill-trigger>
-                        <img src="assets/skills/covers/html.svg" alt="Ilustração de uma página web representando HTML5" class="skill-card__image">
+                        <img src="assets/skills/covers/HTML Cover.png" alt="Ilustração de uma página web representando HTML5" class="skill-card__image">
                     </button>
                     <template class="skill-card__source">
                         <div class="skill-detail__source">
@@ -198,7 +208,7 @@
                             </div>
                             <div class="skill-detail__files">
                                 <article class="skill-file" data-skill-file data-file-category="Páginas">
-                                    <img src="assets/skills/covers/html.svg" alt="Prévia gráfica associada ao arquivo index.html" class="skill-file__thumbnail">
+                                    <img src="assets/skills/covers/HTML Cover.png" alt="Prévia gráfica associada ao arquivo index.html" class="skill-file__thumbnail">
                                     <div class="skill-file__body"><p class="skill-file__name">index.html</p><p class="skill-file__description">Página principal e estrutura de conteúdo do portfólio.</p><div class="skill-file__meta"><span>Arquivo HTML</span><span data-file-project></span></div></div>
                                 </article>
                             </div>
@@ -241,7 +251,7 @@
                 <!-- JavaScript -->
                 <article class="skill-card" data-skill-card>
                     <button class="skill-card__cover" type="button" data-skill-trigger>
-                        <img src="assets/skills/covers/javascript.svg" alt="Ilustração de código representando JavaScript" class="skill-card__image">
+                        <img src="assets/skills/covers/Javascript Cover.png" alt="Ilustração de código representando JavaScript" class="skill-card__image">
                     </button>
                     <template class="skill-card__source">
                         <div class="skill-detail__source">
@@ -262,7 +272,7 @@
                             </div>
                             <div class="skill-detail__files">
                                 <article class="skill-file" data-skill-file data-file-category="Scripts">
-                                    <img src="assets/skills/covers/javascript.svg" alt="Prévia gráfica associada ao arquivo script.js" class="skill-file__thumbnail">
+                                    <img src="assets/skills/covers/Javascript Cover.png"Prévia gráfica associada ao arquivo script.js" class="skill-file__thumbnail">
                                     <div class="skill-file__body"><p class="skill-file__name">script.js</p><p class="skill-file__description">Interações da interface, animação e comportamento 3D.</p><div class="skill-file__meta"><span>Arquivo JavaScript</span><span data-file-project></span></div></div>
                                 </article>
                             </div>
@@ -305,35 +315,37 @@
                         </div>
                     </template>
                 </article>
+
+                <!--BLENDER-->
+
                  <article class="skill-card" data-skill-card>
                     <button class="skill-card__cover" type="button" data-skill-trigger>
-                        <img src="assets/skills/covers/threejs.svg" alt="Ilustração de uma cena 3D representando Three.js" class="skill-card__image">
+                        <img src="assets/skills/covers/Blender Cover.png" alt="Ilustração de uma cena 3D representando Three.js" class="skill-card__image">
                     </button>
                     <template class="skill-card__source">
                         <div class="skill-detail__source">
-                            <h3 class="skill-detail__title">Three.js</h3>
+                            <h3 class="skill-detail__title">Blender</h3>
                             <p class="skill-detail__category">Hard Skill</p>
-                            <p class="skill-detail__context">Experiências 3D para web</p>
+                            <p class="skill-detail__context">Montagem de modelos 3D</p>
                             <p class="skill-detail__project" data-skill-project>Portfólio pessoal</p>
-                            <p class="skill-detail__description">Exploração de cenas 3D interativas no navegador, incluindo modelos, câmera, iluminação e controles.</p>
-                            <div class="skill-detail__metadata"><span>Three.js</span><span>WebGL</span><span>Modelos 3D</span></div>
+                            <p class="skill-detail__description">Modelagem 3D e animações,
+                                 incluindo modelos, câmera, iluminação e controles.</p>
+                            <div class="skill-detail__metadata"><span>Blender</span>
+                                <span>WebGL</span><span>Modelos 3D</span></div>
                             <a class="skill-action skill-action--primary" data-demo-link href="https://github.com/arthur-oliveira-dev/portifolio">Abrir Link</a>
                             <div class="skill-detail__group" data-detail-placement="main">
                                 <h4>Aplicações</h4>
-                                <ul><li>Exibição de modelos 3D em páginas web.</li><li>Configuração de cena, câmera e iluminação.</li><li>Controles interativos e redimensionamento responsivo.</li></ul>
+                                <ul><li>Criação de animações, simulações de física de corpos.</li><li>Configuração de cena, câmera e iluminação.</li><li>Controles interativos e redimensionamento responsivo.</li></ul>
                             </div>
                             <div class="skill-detail__group" data-detail-placement="side">
                                 <h4>Tecnologias relacionadas</h4>
-                                <ul><li>JavaScript</li><li>WebGL</li></ul>
+                                <ul><li>JavaScript</li><li>WebGL</li><li>Unreal Engine 5.1</li></ul>
                             </div>
                             <div class="skill-detail__files">
-                                <article class="skill-file" data-skill-file data-file-category="Scripts">
-                                    <img src="assets/skills/covers/threejs.svg" alt="Prévia gráfica associada ao arquivo script.js" class="skill-file__thumbnail">
-                                    <div class="skill-file__body"><p class="skill-file__name">script.js</p><p class="skill-file__description">Criação da cena 3D, câmera, iluminação e controles.</p><div class="skill-file__meta"><span>Arquivo JavaScript</span><span data-file-project></span></div></div>
-                                </article>
                                 <article class="skill-file" data-skill-file data-file-category="Assets">
-                                    <img src="assets/skills/covers/threejs.svg" alt="Prévia gráfica associada ao modelo club_penguin.glb" class="skill-file__thumbnail">
-                                    <div class="skill-file__body"><p class="skill-file__name">images_models/club_penguin.glb</p><p class="skill-file__description">Modelo 3D carregado na cena do portfólio.</p><div class="skill-file__meta"><span>Modelo 3D GLB</span><span data-file-project></span></div></div>
+                                    <img src="assets/skills/covers/Blender Cover.png" alt="Prévia gráfica associada ao modelo club_penguin.glb" class="skill-file__thumbnail">
+                                    <div class="skill-file__body"><p class="skill-file__name">images_models/club_penguin.glb</p><p class="skill-file__description">Modelo 3D carregado na cena do portfólio.</p>
+                                        <div class="skill-file__meta"><span>Modelo 3D GLB</span><span data-file-project></span></div></div>
                                 </article>
                             </div>
                         </div>
@@ -371,7 +383,9 @@
 
                 <!-- APRENDIZADO CONTÍNUO -->
                 <article class="skill-card" data-skill-card>
-                    <button class="skill-card__cover" type="button" data-skill-trigger><img src="assets/skills/covers/learning.svg" alt="Ilustração de um livro aberto representando aprendizado contínuo" class="skill-card__image"></button>
+                    <button class="skill-card__cover" type="button" data-skill-trigger>
+                        <img src="assets/skills/covers/learning.svg" 
+                        alt="Ilustração de um livro aberto representando aprendizado contínuo" class="skill-card__image"></button>
                     <template class="skill-card__source"><div class="skill-detail__source">
                         <h3 class="skill-detail__title">Aprendizado contínuo</h3><p class="skill-detail__category">Soft Skill</p><p class="skill-detail__context">Continuous Learning</p>
                         <p class="skill-detail__description">Interesse constante em adquirir conhecimentos, aprofundar habilidades existentes e explorar novas tecnologias por meio de estudos e experimentação prática.</p>
@@ -382,12 +396,19 @@
 
                 <!-- AUTONOMIA -->
                 <article class="skill-card" data-skill-card>
-                    <button class="skill-card__cover" type="button" data-skill-trigger><img src="assets/skills/covers/autonomy.svg" alt="Ilustração de uma lupa representando autonomia" class="skill-card__image"></button>
+                    <button class="skill-card__cover" type="button" data-skill-trigger>
+                        <img src="assets/skills/covers/autonomy.svg" 
+                        alt="Ilustração de uma lupa representando autonomia" class="skill-card__image"></button>
                     <template class="skill-card__source"><div class="skill-detail__source">
-                        <h3 class="skill-detail__title">Autonomia</h3><p class="skill-detail__category">Soft Skill</p><p class="skill-detail__context">Autonomy</p>
-                        <p class="skill-detail__description">Capacidade de conduzir pesquisas, buscar referências e desenvolver soluções de maneira independente, reconhecendo quando é necessário recorrer a outras fontes de conhecimento.</p>
+                        <h3 class="skill-detail__title">Autonomia</h3>
+                        <p class="skill-detail__category">Soft Skill</p>
+                        <p class="skill-detail__context">Autonomy</p>
+                        <p class="skill-detail__description">Capacidade de conduzir pesquisas, buscar referências e desenvolver soluções de maneira independente,
+                             reconhecendo quando é necessário recorrer a outras fontes de conhecimento.</p>
                         <div class="skill-detail__metadata"><span>Pesquisa</span><span>Iniciativa</span></div>
-                        <div class="skill-detail__group" data-detail-placement="practical"><h4>Pesquisa independente</h4><ul><li>Pesquisa independente.</li><li>Investigação de problemas.</li><li>Busca por documentações e materiais de referência.</li></ul></div>
+                        <div class="skill-detail__group" data-detail-placement="practical"><h4>Pesquisa independente</h4><ul>
+                            <li>Pesquisa independente.</li><li>Investigação de problemas.</li>
+                            <li>Busca por documentações e materiais de referência.</li></ul></div>
                     </div></template>
                 </article>
 
